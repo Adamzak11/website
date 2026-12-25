@@ -4,7 +4,7 @@ A navigable 3D reconstruction of TimurBay Seafront Residence at Balok Beach, Kua
 
 ## Run it
 
-Needs Node.js 20 or newer.
+Needs Node.js 20.19 or newer (22.12 or newer on the 22 line).
 
 ```bash
 npm install
