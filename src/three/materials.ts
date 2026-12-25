@@ -37,7 +37,7 @@ const defs: Record<string, (glow: MeshBasicMaterial) => Def> = {
   dark: () => () => std({ roughness: 0.6, metalness: 0.15 }),
   glass: () => () => std({ roughness: 0.07, metalness: 0.72, envMapIntensity: 1.25 }),
   balustrade: () => () => std({ color: '#9fc6c6', roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.27, side: DoubleSide, depthWrite: false, envMapIntensity: 1.5 }),
-  bars: () => () => std({ alphaMap: undefined, map: tex.bars(), alphaTest: 0.42, side: DoubleSide, roughness: 0.6 }),
+  bars: () => () => std({ map: tex.bars(), alphaTest: 0.42, side: DoubleSide, roughness: 0.6 }),
   fence: () => () => std({ map: tex.fence(), alphaTest: 0.4, side: DoubleSide, roughness: 0.6 }),
   mesh: () => () => std({ map: tex.mesh(), alphaTest: 0.3, side: DoubleSide, roughness: 0.6 }),
   roof: () => () => std({ map: tex.roof(), roughness: 0.55, metalness: 0.3 }),

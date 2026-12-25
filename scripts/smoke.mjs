@@ -72,6 +72,15 @@ const suites = {
   async page() {
     const t = await open('page sections'); const { page, check, moved, to, btn } = t
     for (const [n, id] of [['Explore', 'explore'], ['Architecture', 'architecture'], ['Facilities', 'facilities'], ['Stay', 'stay'], ['Beach', 'beach'], ['Location', 'location'], ['Gallery', 'gallery']]) await check(`nav ${n}`, async () => { await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: n }).click(); await page.waitForTimeout(350); const y = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id); return Math.abs(y) < 120 })
+    await check('inline markers stay on their targets while the page is offset', async () => {
+      await to('explore'); await page.mouse.wheel(0, 60); await page.waitForTimeout(500)
+      return page.evaluate(() => {
+        const { camera } = window.twinDebug
+        const v = camera.position.clone().set(46, 1.2, 5).project(camera)
+        const r = document.querySelector('#explore [aria-label="Lap pool: show details"]').getBoundingClientRect()
+        return Math.hypot(r.x + r.width / 2 - (v.x * 0.5 + 0.5) * innerWidth, r.y + r.height / 2 - (-v.y * 0.5 + 0.5) * innerHeight) < 4
+      })
+    })
     await check('inline explorer: drag rotates, wheel scrolls the page', async () => {
       await to('explore'); await page.waitForTimeout(400)
       const turned = await moved(async () => { await page.mouse.move(760, 420); await page.mouse.down(); await page.mouse.move(900, 430, { steps: 5 }); await page.mouse.up() })

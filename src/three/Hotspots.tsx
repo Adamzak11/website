@@ -1,10 +1,10 @@
-import { useMemo } from 'react'
-import { useFrame, type ThreeEvent } from '@react-three/fiber'
+import { useCallback, useEffect, useMemo } from 'react'
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Box3, Ray, Vector3 } from 'three'
 import { AXIS_N, ROOF_Y } from '../lib/frame'
 import { fromEYN } from './vec'
 import { HOTSPOTS } from '../data/hotspots'
-import { markerEls, openHotspot } from '../lib/markers'
+import { markerEls, markerLayer, openHotspot } from '../lib/markers'
 import { twin, useTwin } from '../store'
 
 const box = (e0: number, e1: number, n0: number, n1: number, y0: number, y1: number) => new Box3(new Vector3(e0, y0, -n1), new Vector3(e1, y1, -n0))
@@ -57,16 +57,19 @@ export function ClickProxies() {
 export function HotspotProjector() {
   const pts = useMemo(() => HOTSPOTS.map((h) => ({ id: h.id, p: fromEYN(h.at) })), [])
   const t = useMemo(() => ({ v: new Vector3(), ray: new Ray(), hit: new Vector3(), d: new Vector3() }), [])
-  useFrame(({ camera, size }) => {
+  const get = useThree((s) => s.get)
+  const place = useCallback(() => {
     if (!markerEls.size) return
+    const { camera, size } = get()
     // keep markers clear of the heading in the page view
+    const shift = markerLayer.el?.getBoundingClientRect().top ?? 0
     const top = twin().mode === 'inline' ? (size.width < 640 ? 218 : 232) : 76
     for (const { id, p } of pts) {
       const el = markerEls.get(id)
       if (!el) continue
       t.v.copy(p).project(camera)
       const x = (t.v.x * 0.5 + 0.5) * size.width
-      const y = (-t.v.y * 0.5 + 0.5) * size.height
+      const y = (-t.v.y * 0.5 + 0.5) * size.height - shift
       const dist = camera.position.distanceTo(p)
       const off = t.v.z > 1 || x < 12 || x > size.width - 12 || y < top || y > size.height - 90 || dist > 520
       let hidden = false
@@ -84,6 +87,12 @@ export function HotspotProjector() {
       if (el.dataset.state !== state) el.dataset.state = state
       el.style.zIndex = String(Math.max(1, 1000 - Math.round(dist)))
     }
-  })
+  }, [get, pts, t])
+  useFrame(place)
+  // the canvas may be idle (reduced motion) while the page scrolls under it
+  useEffect(() => {
+    window.addEventListener('scroll', place, { passive: true })
+    return () => window.removeEventListener('scroll', place)
+  }, [place])
   return null
 }

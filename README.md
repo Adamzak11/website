@@ -97,7 +97,8 @@ scripts/
 Both need [Playwright](https://playwright.dev) with Chromium on your machine and the dev server running.
 
 ```bash
-npm run smoke                                   # browser checks, all suites
+npm run smoke -- desktop                        # one suite: desktop, page, stay, touch, fallback or motion
+npm run smoke                                   # all six at once; needs a real GPU or plenty of CPU
 npm run stills -- --views hero,nadir            # re-render public/renders/*.webp
 npm run stills -- --views beach --time sunrise
 ```
