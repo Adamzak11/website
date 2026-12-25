@@ -96,15 +96,15 @@ export function FullExplorer() {
       {!tour && <div className="absolute right-3 top-[46%] -translate-y-1/2 sm:right-5 sm:top-1/2"><CameraTools full /></div>}
 
       {hint && !tour && !panel && !places && webgl && (
-        <p className="on-scene fade absolute inset-x-0 bottom-36 mx-auto flex w-fit max-w-[92vw] items-center gap-2 rounded-full bg-abyss/70 px-5 py-2.5 text-[0.95rem] font-semibold"><Hand size={18} aria-hidden /><span className="sm:hidden">Drag to look, pinch to zoom</span><span className="hidden sm:inline">Drag to look around, scroll to zoom</span></p>
+        <p className="dock-m on-scene fade absolute inset-x-0 bottom-36 mx-auto flex w-fit max-w-[92vw] items-center gap-2 rounded-full bg-abyss/70 px-5 py-2.5 text-[0.95rem] font-semibold"><Hand size={18} aria-hidden /><span className="sm:hidden">Drag to look, pinch to zoom</span><span className="hidden sm:inline">Drag to look around, scroll to zoom</span></p>
       )}
 
-      <DetailPanel className="absolute bottom-24 left-3 right-16 max-h-[46dvh] sm:bottom-auto sm:left-5 sm:right-auto sm:top-24 sm:max-h-[calc(100dvh-13rem)] sm:w-92" />
+      <DetailPanel className="dock-m absolute bottom-24 left-3 right-16 max-h-[46dvh] sm:bottom-auto sm:left-5 sm:right-auto sm:top-24 sm:max-h-[calc(100dvh-13rem)] sm:w-92" />
 
       {tour ? (
-        <div className="absolute inset-x-3 bottom-3 flex justify-center sm:inset-x-5 sm:bottom-6"><TourCard /></div>
+        <div className="dock-m absolute inset-x-3 bottom-3 flex justify-center sm:inset-x-5 sm:bottom-6"><TourCard /></div>
       ) : (
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-abyss/80 to-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-14 sm:px-5 sm:pb-5">
+        <div className="dock absolute inset-x-0 bottom-0 bg-linear-to-t from-abyss/80 to-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-14 sm:px-5 sm:pb-5">
           <div className="mb-3 flex justify-start"><EvidenceLegend /></div>
           {places && (
             <div className="glass rise pointer-events-auto mb-3 max-h-[42dvh] w-full max-w-md overflow-y-auto rounded-3xl p-2">

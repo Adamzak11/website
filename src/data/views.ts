@@ -46,4 +46,4 @@ export const VIEWS: Record<string, View> = Object.fromEntries(list.map((v) => [v
 export const EXPLORER_VIEWS = ['aerialSea', 'aerialWest', 'nadir', 'courtyard', 'beach', 'hacksaw', 'portal', 'arrival']
 /** Still renders available for the no-WebGL fallback and the gallery. */
 export const RENDERED = ['hero', 'aerialSea', 'aerialWest', 'nadir', 'courtyard', 'lapPool', 'infinity', 'portal', 'hacksaw', 'stripe', 'podium', 'arrival', 'playground', 'tennis', 'beach', 'coast', 'swiss', 'context', 'match1', 'match2']
-export const renderSrc = (id: string) => `/renders/${id}.webp`
+export const renderSrc = (id: string) => `${import.meta.env.BASE_URL}renders/${id}.webp`

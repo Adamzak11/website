@@ -74,6 +74,11 @@
   .title-md { font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.9rem); }
   .on-scene { text-shadow: 0 2px 26px rgb(2 14 26 / 0.75), 0 1px 3px rgb(2 14 26 / 0.5); }
 
+  /* Room for the badge that Netlify adds in the bottom right corner on its free plan. */
+  body:has(#nl-badge-frame) { --dock: 3.25rem; }
+  .dock::after { content: ''; display: block; flex: none; height: var(--dock, 0px); }
+  .dock-m { margin-bottom: var(--dock, 0px); }
+
   /* 3D markers */
   .marker { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity 0.3s; }
   .marker > button { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; height: 2.75rem; min-width: 2.75rem; justify-content: center; }

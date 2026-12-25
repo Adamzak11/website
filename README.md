@@ -18,7 +18,9 @@ npm run build      # type-check, then output to dist/
 npm run preview    # serves dist/ at http://localhost:4173
 ```
 
-`dist/` is a static folder and can be hosted anywhere. If it is not served from the domain root, set `base` in `vite.config.ts` and adjust `renderSrc` in `src/data/views.ts`.
+`dist/` is a static folder and can be hosted anywhere. To serve it from a subfolder, build with relative paths: `npm run build -- --base ./`.
+
+The preview is at https://timurbay-3d-twin.netlify.app. `netlify.toml` holds the build settings and a `noindex` header that keeps the preview out of search engines. Remove that header for the public launch.
 
 ## What is in it
 

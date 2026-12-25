@@ -16,7 +16,7 @@ export function Explore() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-[46%] bg-linear-to-b from-abyss/85 via-abyss/45 to-transparent" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-abyss/85 to-transparent" />
 
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-6 pt-24 sm:px-8 sm:pt-28">
+      <div className="dock relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-6 pt-24 sm:px-8 sm:pt-28">
         <div className="flex items-start justify-between gap-6">
           <div className="on-scene max-w-xl">
             <h2 className="title-lg">Explore the property</h2>

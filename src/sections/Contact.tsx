@@ -13,7 +13,7 @@ const LINKS = [
 
 export function Contact() {
   return (
-    <footer id="contact" data-opaque data-view="aerialSea" className="relative bg-[linear-gradient(#051c30,#03111f_55%)]">
+    <footer id="contact" data-opaque data-view="aerialSea" className="dock relative bg-[linear-gradient(#051c30,#03111f_55%)]">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-8 sm:pt-32">
         <h2 className="title-lg max-w-2xl">Talk to the people who run it</h2>
         <p className="mt-4 max-w-xl text-lg text-foam/90">{CONTACT.operator} ({CONTACT.registration}) handles stays at TimurBay. These details come from its website.</p>
